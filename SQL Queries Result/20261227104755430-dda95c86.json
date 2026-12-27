@@ -1,0 +1,21 @@
+{
+  "id": "20261227104755430-dda95c86",
+  "executedAt": "2026-12-27T10:47:55.430Z",
+  "sql": "SELECT PlayerName, COUNT(MatchCount), COUNT(Matches), COUNT(Inning), SUM(RunsScore), SUM(BallFaced), SUM(`4s`), SUM(`6s`), AVG(StrikeRate), MAX(RunsScore) FROM india_cricket.`2026` WHERE PlayerName LIKE '%(c)%' AND Formate = 'Test' GROUP BY PlayerName ORDER BY SUM(RunsScore) DESC",
+  "rows": [
+    {
+      "PlayerName": "Shubman Gill (c)",
+      "COUNT(MatchCount)": 9,
+      "COUNT(Matches)": 9,
+      "COUNT(Inning)": 9,
+      "SUM(RunsScore)": 315,
+      "SUM(BallFaced)": 508,
+      "SUM(`4s`)": 36,
+      "SUM(`6s`)": 3,
+      "AVG(StrikeRate)": 56.72666676839193,
+      "MAX(RunsScore)": 126
+    }
+  ],
+  "affectedRows": 1,
+  "isWrite": false
+}

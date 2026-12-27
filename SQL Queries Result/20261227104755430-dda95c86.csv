@@ -1,0 +1,2 @@
+﻿"PlayerName","COUNT(MatchCount)","COUNT(Matches)","COUNT(Inning)","SUM(RunsScore)","SUM(BallFaced)","SUM(`4s`)","SUM(`6s`)","AVG(StrikeRate)","MAX(RunsScore)"
+"Shubman Gill (c)","9","9","9","315","508","36","3","56.72666676839193","126"
