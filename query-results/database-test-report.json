@@ -1,0 +1,60 @@
+{
+  "database": "india_cricket",
+  "table": "2026",
+  "startedAt": "2026-12-27T05:10:58.527Z",
+  "completedAt": "2026-12-27T05:10:58.584Z",
+  "cases": [
+    {
+      "order": 1,
+      "name": "Captain batting summary across formats",
+      "table": "india_cricket.2026",
+      "sql": "SELECT PlayerName, COUNT(MatchCount), COUNT(Matches), COUNT(Inning), SUM(RunsScore), SUM(BallFaced), SUM(`4s`), SUM(`6s`), AVG(StrikeRate), MAX(RunsScore) FROM india_cricket.`2026` WHERE PlayerName LIKE '%(c)%' AND Formate IN ('ODI', 'Test', 'T20') GROUP BY PlayerName ORDER BY SUM(RunsScore) DESC",
+      "status": "Pass",
+      "rowCount": 3,
+      "durationMs": 43,
+      "runId": "20261227051058569-7d311c7c"
+    },
+    {
+      "order": 2,
+      "name": "Captain batting summary in Test cricket",
+      "table": "india_cricket.2026",
+      "sql": "SELECT PlayerName, COUNT(MatchCount), COUNT(Matches), COUNT(Inning), SUM(RunsScore), SUM(BallFaced), SUM(`4s`), SUM(`6s`), AVG(StrikeRate), MAX(RunsScore) FROM india_cricket.`2026` WHERE PlayerName LIKE '%(c)%' AND Formate = 'Test' GROUP BY PlayerName ORDER BY SUM(RunsScore) DESC",
+      "status": "Pass",
+      "rowCount": 1,
+      "durationMs": 4,
+      "runId": "20261227051058573-256473e8"
+    },
+    {
+      "order": 3,
+      "name": "ODI batting summary by player",
+      "table": "india_cricket.2026",
+      "sql": "SELECT PlayerName, COUNT(Matches), COUNT(Inning), SUM(RunsScore), SUM(BallFaced), SUM(`4s`), SUM(`6s`), AVG(StrikeRate), MAX(RunsScore) FROM india_cricket.`2026` WHERE Formate = 'ODI' GROUP BY PlayerName ORDER BY SUM(RunsScore) DESC",
+      "status": "Pass",
+      "rowCount": 40,
+      "durationMs": 4,
+      "runId": "20261227051058576-3d4fd3d4"
+    },
+    {
+      "order": 4,
+      "name": "ODI innings scoring 50 to 99 runs",
+      "table": "india_cricket.2026",
+      "sql": "SELECT * FROM india_cricket.`2026` WHERE Formate = 'ODI' AND RunsScore BETWEEN 50 AND 99",
+      "status": "Pass",
+      "rowCount": 19,
+      "durationMs": 3,
+      "runId": "20261227051058580-50a6cc40"
+    },
+    {
+      "order": 5,
+      "name": "ODI innings scoring 100 or more runs",
+      "table": "india_cricket.2026",
+      "sql": "SELECT * FROM india_cricket.`2026` WHERE Formate = 'ODI' AND RunsScore >= 100",
+      "status": "Pass",
+      "rowCount": 18,
+      "durationMs": 3,
+      "runId": "20261227051058583-41ddb490"
+    }
+  ],
+  "passed": 5,
+  "failed": 0
+}

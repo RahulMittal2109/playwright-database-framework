@@ -1,0 +1,45 @@
+{
+  "id": "20261227093910881-28d5f291",
+  "executedAt": "2026-12-27T09:39:10.881Z",
+  "sql": "SELECT PlayerName, COUNT(MatchCount), COUNT(Matches), COUNT(Inning), SUM(RunsScore), SUM(BallFaced), SUM(`4s`), SUM(`6s`), AVG(StrikeRate), MAX(RunsScore) FROM india_cricket.`2026` WHERE PlayerName LIKE '%(c)%' AND Formate IN ('ODI', 'Test', 'T20') GROUP BY PlayerName ORDER BY SUM(RunsScore) DESC",
+  "rows": [
+    {
+      "PlayerName": "Shubman Gill (c)",
+      "COUNT(MatchCount)": 23,
+      "COUNT(Matches)": 23,
+      "COUNT(Inning)": 23,
+      "SUM(RunsScore)": 1338,
+      "SUM(BallFaced)": 1391,
+      "SUM(`4s`)": 168,
+      "SUM(`6s`)": 22,
+      "AVG(StrikeRate)": 79.1389479386179,
+      "MAX(RunsScore)": 223
+    },
+    {
+      "PlayerName": "Shreyas Iyer (c)",
+      "COUNT(MatchCount)": 30,
+      "COUNT(Matches)": 30,
+      "COUNT(Inning)": 30,
+      "SUM(RunsScore)": 740,
+      "SUM(BallFaced)": 502,
+      "SUM(`4s`)": 62,
+      "SUM(`6s`)": 25,
+      "AVG(StrikeRate)": 124.12033297220866,
+      "MAX(RunsScore)": 102
+    },
+    {
+      "PlayerName": "Tilak Varma (c)",
+      "COUNT(MatchCount)": 4,
+      "COUNT(Matches)": 4,
+      "COUNT(Inning)": 4,
+      "SUM(RunsScore)": 260,
+      "SUM(BallFaced)": 328,
+      "SUM(`4s`)": 16,
+      "SUM(`6s`)": 6,
+      "AVG(StrikeRate)": 80.7000020345052,
+      "MAX(RunsScore)": 107
+    }
+  ],
+  "affectedRows": 3,
+  "isWrite": false
+}

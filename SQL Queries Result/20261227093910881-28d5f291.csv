@@ -1,0 +1,4 @@
+﻿"PlayerName","COUNT(MatchCount)","COUNT(Matches)","COUNT(Inning)","SUM(RunsScore)","SUM(BallFaced)","SUM(`4s`)","SUM(`6s`)","AVG(StrikeRate)","MAX(RunsScore)"
+"Shubman Gill (c)","23","23","23","1338","1391","168","22","79.1389479386179","223"
+"Shreyas Iyer (c)","30","30","30","740","502","62","25","124.12033297220866","102"
+"Tilak Varma (c)","4","4","4","260","328","16","6","80.7000020345052","107"
