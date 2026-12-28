@@ -1,0 +1,11 @@
+SELECT 
+* FROM india_cricket.`2026` 
+WHERE Format IN ('T20', 'ODI', 'Test') 
+AND RunsScore 
+BETWEEN 50 AND 99 
+ORDER BY CASE Format
+WHEN 'Test' THEN 1 
+WHEN 'ODI' THEN 2 
+WHEN 'T20' THEN 3 
+ELSE 4 
+END;
