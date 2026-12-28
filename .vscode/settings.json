@@ -25,5 +25,21 @@
         "titleBar.inactiveBackground": "#ffa50099",
         "window.activeBorder": "#ffb733",
         "window.inactiveBorder": "#ffb733"
-    }
+    },
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 100000,
+            "server": "localhost",
+            "port": 3306,
+            "driver": "MySQL",
+            "name": "RahulMittal",
+            "database": "india_cricket",
+            "username": "root"
+        }
+    ]
 }

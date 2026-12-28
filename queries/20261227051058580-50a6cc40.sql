@@ -1,1 +1,2 @@
-SELECT * FROM india_cricket.`2026` WHERE Formate = 'ODI' AND RunsScore BETWEEN 50 AND 99;
+SELECT * FROM india_cricket.`2026` WHERE Formate = 'T20' AND RunsScore 
+BETWEEN 50 AND 99;
