@@ -39,7 +39,8 @@
             "driver": "MySQL",
             "name": "RahulMittal",
             "database": "india_cricket",
-            "username": "root"
+            "username": "root",
+            "password": "F0rmul@1"
         }
     ]
 }

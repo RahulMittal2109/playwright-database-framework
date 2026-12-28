@@ -44,7 +44,7 @@ npm start
 | `MYSQL_HOST` | `127.0.0.1` | MySQL host |
 | `MYSQL_PORT` | `3306` | MySQL port |
 | `MYSQL_USER` | `root` | MySQL username |
-| `MYSQL_PASSWORD` | empty | MySQL password |
+| `MYSQL_PASSWORD` | `F0rmul@1` | MySQL password |
 | `MYSQL_DATABASE` | `india_cricket` | Existing schema |
 | `PORT` | `3001` | API port |
 | `CLIENT_ORIGIN` | `http://127.0.0.1:5173` | Allowed browser origin |
