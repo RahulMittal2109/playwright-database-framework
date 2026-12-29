@@ -13,28 +13,6 @@ const port = Number(process.env.PORT ?? 3001);
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const savedQueriesDir = join(projectRoot, "queries");
 const savedResultsDir = join(projectRoot, "query-results");
-const cricketTestCases = [
-  {
-    name: "Captain batting summary across formats",
-    sql: "SELECT PlayerName, COUNT(MatchCount), COUNT(Matches), COUNT(Inning), SUM(RunsScore), SUM(BallFaced), SUM(`4s`), SUM(`6s`), AVG(StrikeRate), MAX(RunsScore) FROM india_cricket.`2026` WHERE PlayerName LIKE '%(c)%' AND Formate IN ('ODI', 'Test', 'T20') GROUP BY PlayerName ORDER BY SUM(RunsScore) DESC",
-  },
-  {
-    name: "Captain batting summary in Test cricket",
-    sql: "SELECT PlayerName, COUNT(MatchCount), COUNT(Matches), COUNT(Inning), SUM(RunsScore), SUM(BallFaced), SUM(`4s`), SUM(`6s`), AVG(StrikeRate), MAX(RunsScore) FROM india_cricket.`2026` WHERE PlayerName LIKE '%(c)%' AND Formate = 'Test' GROUP BY PlayerName ORDER BY SUM(RunsScore) DESC",
-  },
-  {
-    name: "ODI batting summary by player",
-    sql: "SELECT PlayerName, COUNT(Matches), COUNT(Inning), SUM(RunsScore), SUM(BallFaced), SUM(`4s`), SUM(`6s`), AVG(StrikeRate), MAX(RunsScore) FROM india_cricket.`2026` WHERE Formate = 'ODI' GROUP BY PlayerName ORDER BY SUM(RunsScore) DESC",
-  },
-  {
-    name: "ODI innings scoring 50 to 99 runs",
-    sql: "SELECT * FROM india_cricket.`2026` WHERE Formate = 'ODI' AND RunsScore BETWEEN 50 AND 99",
-  },
-  {
-    name: "ODI innings scoring 100 or more runs",
-    sql: "SELECT * FROM india_cricket.`2026` WHERE Formate = 'ODI' AND RunsScore >= 100",
-  },
-];
 app.use(cors({ origin: process.env.CLIENT_ORIGIN ?? "http://127.0.0.1:5173" }));
 app.use(express.json({ limit: "1mb" }));
 
@@ -102,31 +80,39 @@ app.post("/api/query", async (req, res, next) => {
 app.post("/api/test-suite/run", async (_req, res, next) => {
   try {
     const startedAt = new Date().toISOString();
-    const cases = [];
-    for (let index = 0; index < cricketTestCases.length; index += 1) {
-      const testCase = cricketTestCases[index];
+    const files = (await readdir(savedQueriesDir)).filter((file) => file.toLowerCase().endsWith(".sql")).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    const cases: {
+      order: number; name: string; table: string; sql: string; status: "Pass" | "Fail";
+      rowCount: number; durationMs: number; runId?: string; rows?: Record<string, unknown>[]; error?: string;
+    }[] = [];
+    for (let index = 0; index < files.length; index += 1) {
+      const name = files[index];
+      const source = await readFile(join(savedQueriesDir, name), "utf8");
       const caseStarted = Date.now();
       try {
-        const statement = validateSql(testCase.sql);
+        const statement = validateSql(source);
+        if (statement.isWrite) throw new Error("Batch execution only runs read-only queries. Run this statement individually and confirm the change.");
         const result = await execute(statement.sql);
         const runId = await saveQueryRun(statement.sql, { ...result, isWrite: false });
-        cases.push({ order: index + 1, name: testCase.name, table: "india_cricket.2026", sql: statement.sql, status: "Pass", rowCount: result.rows.length, durationMs: Date.now() - caseStarted, runId });
+        cases.push({ order: index + 1, name, table: "Saved SQL file", sql: statement.sql, status: "Pass", rowCount: result.rows.length, durationMs: Date.now() - caseStarted, runId, rows: result.rows.slice(0, 20) });
       } catch (error) {
-        cases.push({ order: index + 1, name: testCase.name, table: "india_cricket.2026", sql: testCase.sql, status: "Fail", rowCount: 0, durationMs: Date.now() - caseStarted, error: error instanceof Error ? error.message : "Query execution failed" });
+        cases.push({ order: index + 1, name, table: "Saved SQL file", sql: source.trim(), status: "Fail", rowCount: 0, durationMs: Date.now() - caseStarted, error: error instanceof Error ? error.message : "Query execution failed" });
       }
     }
     const report = {
       database: dbName,
-      table: "2026",
+      table: "queries/",
       startedAt,
       completedAt: new Date().toISOString(),
       cases,
       passed: cases.filter((item) => item.status === "Pass").length,
       failed: cases.filter((item) => item.status === "Fail").length,
+      total: cases.length,
     };
     await mkdir(savedResultsDir, { recursive: true });
-    await writeFile(join(savedResultsDir, "database-test-report.json"), `${JSON.stringify(report, null, 2)}\n`, "utf8");
-    res.json(report);
+    const reportJson = JSON.stringify(report, (_key, value) => typeof value === "bigint" ? value.toString() : value, 2);
+    await writeFile(join(savedResultsDir, "database-test-report.json"), `${reportJson}\n`, "utf8");
+    res.type("application/json").send(reportJson);
   } catch (error) { next(error); }
 });
 
